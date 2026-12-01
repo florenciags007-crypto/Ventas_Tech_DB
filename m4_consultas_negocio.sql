@@ -23,6 +23,8 @@ SELECT
     SUM(cantidad * precio_unitario) AS total_gastado
 FROM ventas
 GROUP BY id_cliente
+HAVING COUNT(*) > 1
+ORDER BY total_gastado DESC;
 
 SELECT
     MONTH(fecha_venta) AS mes,
